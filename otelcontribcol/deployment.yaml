@@ -42,6 +42,11 @@ spec:
                 configMapKeyRef:
                   name: otlp-endpoint-config
                   key: INSECURE_MODE
+            - name: INGESTION_KEY
+              valueFrom:
+                configMapKeyRef:
+                  name: otlp-endpoint-config
+                  key: INGESTION_KEY
       volumes:
         - name: config
           configMap:

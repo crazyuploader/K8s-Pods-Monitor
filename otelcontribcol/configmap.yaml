@@ -24,6 +24,8 @@ data:
         endpoint: ${OTLP_ENDPOINT}
         tls:
           insecure: ${INSECURE_MODE}
+        headers:
+          signoz-ingestion-key: ${INGESTION_KEY}
 
     service:
       pipelines:
@@ -41,3 +43,4 @@ metadata:
 data:
   OTLP_ENDPOINT: "otlp.my-backend.com:4317"
   INSECURE_MODE: "true"
+  INGESTION_KEY: "<SIGNOZ_INGESTION_KEY>"
