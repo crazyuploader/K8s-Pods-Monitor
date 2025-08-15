@@ -30,6 +30,16 @@ spec:
               valueFrom:
                 fieldRef:
                   fieldPath: spec.nodeName
+            - name: OTLP_ENDPOINT
+              valueFrom:
+                configMapKeyRef:
+                  name: otlp-endpoint-config
+                  key: OTLP_ENDPOINT
+            - name: INSECURE_MODE
+              valueFrom:
+                configMapKeyRef:
+                  name: otlp-endpoint-config
+                  key: INSECURE_MODE
       volumes:
         - name: config
           configMap:

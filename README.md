@@ -15,18 +15,15 @@ helm install kube-state-metrics oci://ghcr.io/prometheus-community/charts/kube-s
 Create `ServiceAccount`, `ClusterRole`, `ClusterRoleBinding` and set up RBAC permissions using the Kubernetes manifests files -
 
 ```bash
-kubectl apply -f k8s/createClusterRoleBinding.yml
-kubectl apply -f k8s/createClusterRole.yml
-kubectl apply -f k8s/createServiceAccount.yml
+kubectl apply -f otelcontribcol/rbac.yaml
 ```
 
 ## Step 3:
 
-Update OTLP endpoint in [otlp-configmap.yml](k8s/otlp-configmap.yml) and create config map for OpenTelemetry Collector -
+Update OTLP endpoint in [configmap.yaml](otelcontribcol/configmap.yaml) and create config map for OpenTelemetry Collector -
 
 ```bash
-kubectl apply -f k8s/createConfigMap.yml
-kubectl apply -f k8s/otlp-configmap.yml
+kubectl apply -f otelcontribcol/configmap.yaml
 ```
 
 ## Step 4:
@@ -34,7 +31,7 @@ kubectl apply -f k8s/otlp-configmap.yml
 Finally, run the OpenTelemetry Collector -
 
 ```bash
-kubectl apply -f k8s/createDeployment.yml
+kubectl apply -f otelcontribcol/deployment.yaml
 ```
 
 Reference(s):
