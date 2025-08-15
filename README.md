@@ -1,6 +1,6 @@
 # Kubernetes Pods Monitor
 
-Monitor Kubernetes Pods using OpenTelemetry Collector + SigNoz.
+Monitor Kubernetes Pods using [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/) + [SigNoz](https://signoz.io/).
 
 Reference(s):
 
