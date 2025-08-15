@@ -36,5 +36,5 @@ kubectl apply -f otelcontribcol/deployment.yaml
 
 Reference(s):
 
-- [Kubernetes Observer](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/extension/observer/k8sobserver)
+- [Kubernetes Cluster Receiver](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/k8sclusterreceiver)
 - [Kube State Metrics](https://github.com/kubernetes/kube-state-metrics)

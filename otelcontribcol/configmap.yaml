@@ -6,34 +6,17 @@ metadata:
     app: otelcontribcol
 data:
   config.yaml: |
-    extensions:
-      k8s_observer:
-        auth_type: serviceAccount
-        node: ${env:K8S_NODE_NAME}
-        observe_pods: true
-        observe_nodes: true
-        observe_services: true
-        observe_ingresses: true
-
     receivers:
-      receiver_creator:
-        watch_observers: [k8s_observer]
-        receivers:
-          nginx:
-            rule: type == "port" && pod.name matches "nginx"
-            config: {}
-          kubeletstats:
-            rule: type == "k8s.node"
-            config:
-              auth_type: serviceAccount
-              collection_interval: 10s
-              endpoint: "`endpoint`:`kubelet_endpoint_port`"
-              extra_metadata_labels:
-                - container.id
-              metric_groups:
-                - container
-                - pod
-                - node
+      k8s_cluster:
+        auth_type: serviceAccount
+        collection_interval: 10s
+        node_conditions_to_report:
+          - Ready
+          - MemoryPressure
+        allocatable_types_to_report:
+          - cpu
+          - memory
+          - pods
 
       prometheus:
         config:
@@ -54,10 +37,9 @@ data:
           insecure: ${INSECURE_MODE}
 
     service:
-      extensions: [k8s_observer]
       pipelines:
         metrics:
-          receivers: [receiver_creator, prometheus]
+          receivers: [k8s_cluster, prometheus]
           exporters: [otlp]
 ---
 apiVersion: v1
