@@ -25,6 +25,11 @@ spec:
             - name: config
               mountPath: /etc/config
           imagePullPolicy: IfNotPresent
+          env:
+            - name: K8S_NODE_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
       volumes:
         - name: config
           configMap:

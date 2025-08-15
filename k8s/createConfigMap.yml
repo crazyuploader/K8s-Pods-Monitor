@@ -34,6 +34,12 @@ data:
                 - container
                 - pod
                 - node
+      prometheus:
+        config:
+          scrape_configs:
+            - job_name: "kube-state-metrics"
+              static_configs:
+                - targets: ["kube-state-metrics.default.svc.cluster.local:8080"]
 
     exporters:
       otlp:
@@ -45,5 +51,5 @@ data:
       extensions: [k8s_observer]
       pipelines:
         metrics:
-          receivers: [receiver_creator]
+          receivers: [receiver_creator, prometheus]
           exporters: [otlp]
