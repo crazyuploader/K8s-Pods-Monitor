@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: er-nginx
+  name: er-nginx
+  namespace: jugal-k8s-demo
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: er-nginx
+  template:
+    metadata:
+      labels:
+        app: er-nginx
+    spec:
+      containers:
+        - image: crazyuploader/nginx
+          name: er-nginx

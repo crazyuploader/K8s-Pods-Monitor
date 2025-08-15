@@ -2,6 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: otelcontribcol
+  namespace: jugal-k8s-demo
   labels:
     app: otelcontribcol
 spec:
@@ -11,6 +12,7 @@ spec:
       app: otelcontribcol
   template:
     metadata:
+      namespace: jugal-k8s-demo
       labels:
         app: otelcontribcol
     spec:
