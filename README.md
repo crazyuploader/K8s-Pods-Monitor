@@ -22,10 +22,11 @@ kubectl apply -f k8s/createServiceAccount.yml
 
 ## Step 3:
 
-Update OTLP endpoint in [config map file](k8s/createConfigMap.yml) and create config map for OpenTelemetry Collector -
+Update OTLP endpoint in [otlp-configmap.yml](k8s/otlp-configmap.yml) and create config map for OpenTelemetry Collector -
 
 ```bash
 kubectl apply -f k8s/createConfigMap.yml
+kubectl apply -f k8s/otlp-configmap.yml
 ```
 
 ## Step 4:

@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: otlp-endpoint-config
+  labels:
+    app: otelcontribcol
+data:
+  OTLP_ENDPOINT: "otlp.my-backend.com:4317"
+  INSECURE_MODE: "true"
