@@ -1,6 +1,6 @@
 # Kubernetes Pods Monitor
 
-Monitor Kubernetes Pods' State & Metrics using [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/) + - [Kubelet Stats Receiver](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/kubeletstatsreceiver) + [Kubernetes Cluster Receiver](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/k8sclusterreceiver) + [SigNoz](https://signoz.io/).
+Monitor Kubernetes Pods' State & Metrics using [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/) + [Kubelet Stats Receiver](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/kubeletstatsreceiver) + [Kubernetes Cluster Receiver](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/k8sclusterreceiver) + [SigNoz](https://signoz.io/).
 
 ## Step 1:
 
