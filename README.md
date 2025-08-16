@@ -1,6 +1,6 @@
 # Kubernetes Pods Monitor
 
-Monitor Kubernetes Pods' State using [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/) + [Kubernetes Cluster Receiver](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/k8sclusterreceiver) + [SigNoz](https://signoz.io/).
+Monitor Kubernetes Pods' State & Metrics using [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/) + - [Kubelet Stats Receiver](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/kubeletstatsreceiver) + [Kubernetes Cluster Receiver](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/k8sclusterreceiver) + [SigNoz](https://signoz.io/).
 
 ## Step 1:
 
@@ -12,7 +12,7 @@ kubectl apply -f namespace.yaml
 
 ## Step 2:
 
-Create `ServiceAccount`, `ClusterRole`, `ClusterRoleBinding` and set up RBAC permissions using the Kubernetes manifests files -
+Create `ServiceAccount`, `ClusterRole`, `ClusterRoleBinding` and set up RBAC permissions:
 
 ```bash
 kubectl apply -f otelcontribcol/rbac.yaml
@@ -20,7 +20,7 @@ kubectl apply -f otelcontribcol/rbac.yaml
 
 ## Step 3:
 
-Update OTLP endpoint in [configmap.yaml](otelcontribcol/configmap.yaml) and create config map for OpenTelemetry Collector -
+Update OTLP endpoint in [configmap.yaml](otelcontribcol/configmap.yaml) manifest file and create config map for OpenTelemetry Collector -
 
 ```bash
 kubectl apply -f otelcontribcol/configmap.yaml
@@ -51,5 +51,7 @@ helm install kube-state-metrics oci://ghcr.io/prometheus-community/charts/kube-s
 
 Reference(s):
 
+- [Kubelet Stats Receiver](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/kubeletstatsreceiver)
 - [Kubernetes Cluster Receiver](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/k8sclusterreceiver)
+- [Kubernetes Observer](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/extension/observer/k8sobserver)
 - [Kube State Metrics](https://github.com/kubernetes/kube-state-metrics)

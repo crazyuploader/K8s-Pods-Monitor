@@ -7,6 +7,15 @@ metadata:
     app: otelcontribcol
 data:
   config.yaml: |
+    extensions:
+      k8s_observer:
+        auth_type: serviceAccount
+        node: ${env:K8S_NODE_NAME}
+        observe_pods: true
+        observe_nodes: true
+        observe_services: false
+        observe_ingresses: false
+
     receivers:
       k8s_cluster:
         auth_type: serviceAccount
@@ -18,6 +27,24 @@ data:
           - cpu
           - memory
           - pods
+      receiver_creator:
+        watch_observers: [k8s_observer]
+        receivers:
+          nginx:
+            rule: type == "port" && pod.name matches "nginx"
+            config: {}
+          kubeletstats:
+            rule: type == "k8s.node"
+            config:
+              auth_type: serviceAccount
+              collection_interval: 10s
+              endpoint: "`endpoint`:`kubelet_endpoint_port`"
+              extra_metadata_labels:
+                - container.id
+              metric_groups:
+                - container
+                - pod
+                - node
 
     exporters:
       otlp:
@@ -28,9 +55,10 @@ data:
           signoz-ingestion-key: ${INGESTION_KEY}
 
     service:
+      extensions: [k8s_observer]
       pipelines:
         metrics:
-          receivers: [k8s_cluster]
+          receivers: [k8s_cluster, receiver_creator]
           exporters: [otlp]
 ---
 apiVersion: v1
