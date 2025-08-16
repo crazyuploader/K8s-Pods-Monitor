@@ -2,6 +2,8 @@
 
 Monitor Kubernetes Pods' State & Metrics using [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/) + [Kubelet Stats Receiver](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/kubeletstatsreceiver) + [Kubernetes Cluster Receiver](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/k8sclusterreceiver) + [SigNoz](https://signoz.io/).
 
+So, let's setup our basic OpenTelemetry Collector workflow for monitoring pods metrics -
+
 ## Step 1:
 
 Create a `Namespace` to isolate deployments for the demo purposes.
@@ -49,7 +51,17 @@ kubectl apply -f error-inducing-deployment/deployment.yaml
 helm install kube-state-metrics oci://ghcr.io/prometheus-community/charts/kube-state-metrics
 ```
 
-Reference(s):
+### Files used in this README file:
+
+- [namespace.yaml](namespace.yaml)
+- [dashboard/monitoring.json](dashboard/monitoring.json)
+- [error-inducing-deployment/deployment.yaml](error-inducing-deployment/deployment.yaml)
+- [nginx/deployment.yaml](nginx/deployment.yaml)
+- [otelcontribcol/configmap.yaml](otelcontribcol/configmap.yaml)
+- [otelcontribcol/deployment.yaml](otelcontribcol/deployment.yaml)
+- [otelcontribcol/rbac.yaml](otelcontribcol/rbac.yaml)
+
+### Reference(s):
 
 - [Send Metrics to SigNoz Cloud](https://signoz.io/docs/userguide/send-metrics-cloud/)
 - [SigNoz Cloud - Ingestion Keys](https://signoz.io/docs/ingestion/signoz-cloud/keys/)
