@@ -68,6 +68,8 @@
     {
       "h": 6,
       "i": "d05b00f1-2ce7-4970-93bb-e525e9f36dc2",
+      "moved": false,
+      "static": false,
       "w": 12,
       "x": 0,
       "y": 47
@@ -218,21 +220,7 @@
       "softMax": 3,
       "softMin": 0,
       "stackedBarChart": false,
-      "thresholds": [
-        {
-          "index": "d6b1fa2e-1baf-4118-839f-fe91756da999",
-          "isEditEnabled": false,
-          "keyIndex": 0,
-          "selectedGraph": "graph",
-          "thresholdColor": "Red",
-          "thresholdFormat": "Text",
-          "thresholdLabel": "Threshold",
-          "thresholdOperator": ">",
-          "thresholdTableOptions": "A",
-          "thresholdUnit": "short",
-          "thresholdValue": 1
-        }
-      ],
+      "thresholds": [],
       "timePreferance": "GLOBAL_TIME",
       "title": "Rogue Pods - Graph",
       "yAxisUnit": "short"
@@ -1274,18 +1262,18 @@
           "isEditEnabled": false,
           "keyIndex": 0,
           "selectedGraph": "graph",
-          "thresholdColor": "Green",
+          "thresholdColor": "Orange",
           "thresholdFormat": "Text",
           "thresholdLabel": "High Number of Connections",
           "thresholdOperator": ">",
           "thresholdTableOptions": "A",
-          "thresholdUnit": "short",
-          "thresholdValue": 50
+          "thresholdUnit": "connections/sec",
+          "thresholdValue": 100
         }
       ],
       "timePreferance": "GLOBAL_TIME",
       "title": "Nginx Connections Accepted ",
-      "yAxisUnit": "short"
+      "yAxisUnit": "connections/sec"
     }
   ]
 }
