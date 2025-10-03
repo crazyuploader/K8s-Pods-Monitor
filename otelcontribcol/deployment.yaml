@@ -19,14 +19,19 @@ spec:
       serviceAccountName: otelcontribcol
       containers:
         - name: otelcontribcol
-          # This image is created by running `make docker-otelcontribcol`.
-          # If you are not building the collector locally, specify a published image: `otel/opentelemetry-collector-contrib`
-          image: otel/opentelemetry-collector-contrib:latest
+          image: otel/opentelemetry-collector-contrib:0.136.0
           args: ["--config", "/etc/config/config.yaml"]
           volumeMounts:
             - name: config
               mountPath: /etc/config
           imagePullPolicy: IfNotPresent
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
           env:
             - name: K8S_NODE_NAME
               valueFrom:

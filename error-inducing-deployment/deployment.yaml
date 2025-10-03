@@ -6,7 +6,7 @@ metadata:
   name: er-nginx
   namespace: jugal-k8s-demo
 spec:
-  replicas: 3
+  replicas: 1
   selector:
     matchLabels:
       app: er-nginx
@@ -18,3 +18,12 @@ spec:
       containers:
         - image: crazyuploader/nginx
           name: er-nginx
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "100m"
+            limits:
+              memory: "128Mi"
+              cpu: "250m"
+          ports:
+            - containerPort: 80

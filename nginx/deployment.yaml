@@ -6,7 +6,7 @@ metadata:
   name: nginx
   namespace: jugal-k8s-demo
 spec:
-  replicas: 3
+  replicas: 1
   selector:
     matchLabels:
       app: nginx
@@ -17,13 +17,20 @@ spec:
     spec:
       containers:
         - name: nginx
-          image: nginx
+          image: nginx:1.25.3
           ports:
             - containerPort: 80
           volumeMounts:
             - name: nginx-config
               mountPath: /etc/nginx/nginx.conf
               subPath: nginx.conf
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
       volumes:
         - name: nginx-config
           configMap:
